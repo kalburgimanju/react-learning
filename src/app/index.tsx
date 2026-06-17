@@ -1,98 +1,190 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Platform, StyleSheet, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image } from 'expo-image';
+import { SymbolView } from 'expo-symbols';
 
 import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { useTheme } from '@/hooks/use-theme';
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const theme = useTheme();
+
   return (
-    <ThemedView style={styles.container}>
+    <ScrollView style={[styles.scrollView, { backgroundColor: theme.background }]}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
+        {/* Hero Section */}
+        <View style={styles.heroSection}>
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+            ReactMaster AI
           </ThemedText>
-        </ThemedView>
+          <ThemedText style={styles.subtitle} themeColor="textSecondary">
+            Your personal interactive tutor to master modern React, Hooks, and State Management.
+          </ThemedText>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        {/* Feature Cards Grid */}
+        <View style={styles.gridContainer}>
+          <ThemedView type="backgroundElement" style={styles.card}>
+            <SymbolView tintColor="#3b82f6" name="book.fill" size={24} />
+            <ThemedText type="smallBold" style={styles.cardTitle}>Interactive Syllabus</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary" style={styles.cardText}>
+              Step-by-step guides covering JSX, Components, State, Props, and Lifecycle Hooks.
+            </ThemedText>
+          </ThemedView>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+          <ThemedView type="backgroundElement" style={styles.card}>
+            <SymbolView tintColor="#10b981" name="mic.fill" size={24} />
+            <ThemedText type="smallBold" style={styles.cardTitle}>AI Voice Coach</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary" style={styles.cardText}>
+              Practice speaking with our live Voice AI. Get quizzed and improve your explanations.
+            </ThemedText>
+          </ThemedView>
+        </View>
+
+        {/* Call to Actions */}
+        <View style={styles.ctaContainer}>
+          <Pressable
+            style={({ pressed }) => [
+              styles.primaryBtn,
+              { backgroundColor: theme.text, opacity: pressed ? 0.8 : 1 },
+            ]}
+            onPress={() => router.push('/explore')}>
+            <ThemedText style={{ color: theme.background, fontWeight: '700' }}>
+              Explore Syllabus
+            </ThemedText>
+            <SymbolView
+              tintColor={theme.background}
+              name="arrow.right"
+              size={16}
+            />
+          </Pressable>
+
+          <Pressable
+            style={({ pressed }) => [
+              styles.secondaryBtn,
+              { borderColor: theme.backgroundElement, opacity: pressed ? 0.8 : 1 },
+            ]}
+            onPress={() => router.push('/tutor')}>
+            <ThemedText type="defaultSemiBold" style={{ color: theme.text }}>
+              Talk to AI Tutor
+            </ThemedText>
+            <SymbolView
+              tintColor={theme.text}
+              name="waveform"
+              size={16}
+            />
+          </Pressable>
+        </View>
+
+        {/* React Logo Graphic */}
+        <View style={styles.graphicContainer}>
+          <Image
+            source={require('@/assets/images/react-logo.png')}
+            style={styles.reactLogo}
+            contentFit="contain"
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
+          <ThemedText type="small" themeColor="textSecondary" style={styles.footerText}>
+            Built with Expo and Retell AI for React Educators.
+          </ThemedText>
+        </View>
       </SafeAreaView>
-    </ThemedView>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  scrollView: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
   },
   safeArea: {
     flex: 1,
     paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
+    gap: Spacing.five,
+    paddingBottom: BottomTabInset + Spacing.four,
     maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+    width: '100%',
   },
   heroSection: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    paddingVertical: Spacing.five,
+    gap: Spacing.three,
   },
   title: {
     textAlign: 'center',
+    fontSize: 36,
+    fontWeight: 'bold',
+    marginTop: Spacing.two,
   },
-  code: {
-    textTransform: 'uppercase',
+  subtitle: {
+    textAlign: 'center',
+    maxWidth: 450,
+    fontSize: 16,
+    lineHeight: 22,
   },
-  stepContainer: {
+  gridContainer: {
+    flexDirection: Platform.OS === 'web' ? 'row' : 'column',
     gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    width: '100%',
+  },
+  card: {
+    flex: 1,
+    padding: Spacing.four,
+    borderRadius: Spacing.three,
+    gap: Spacing.two,
+    minHeight: 140,
+  },
+  cardTitle: {
+    fontSize: 18,
+    marginTop: Spacing.one,
+  },
+  cardText: {
+    lineHeight: 18,
+  },
+  ctaContainer: {
+    width: '100%',
+    gap: Spacing.two,
+    marginTop: Spacing.three,
+  },
+  primaryBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: Spacing.three,
+    borderRadius: Spacing.three,
+    gap: Spacing.two,
+    width: '100%',
+  },
+  secondaryBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: Spacing.three,
+    borderRadius: Spacing.three,
+    borderWidth: 2,
+    gap: Spacing.two,
+    width: '100%',
+  },
+  graphicContainer: {
+    alignItems: 'center',
+    marginTop: Spacing.four,
+    gap: Spacing.three,
+  },
+  reactLogo: {
+    width: 80,
+    height: 80,
+    opacity: 0.2,
+  },
+  footerText: {
+    textAlign: 'center',
+    fontSize: 12,
   },
 });
