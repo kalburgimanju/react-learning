@@ -35,124 +35,260 @@ export default function ExploreScreen() {
     },
   });
 
+  const modules = [
+    {
+      id: 1,
+      title: 'Module 1: React Fundamentals',
+      topics: [
+        'Introduction to React',
+        'Setting Up Development Environment',
+        'Understanding JSX',
+        'Components and Reusability',
+        'Props and Data Flow',
+        'Virtual DOM',
+        'React Architecture',
+      ],
+      project: 'Personal Profile Application',
+    },
+    {
+      id: 2,
+      title: 'Module 2: Components Deep Dive',
+      topics: [
+        'Functional Components',
+        'Component Composition',
+        'Reusable Components',
+        'Conditional Rendering',
+        'Lists and Keys',
+        'Fragments',
+        'Event Handling',
+      ],
+      project: 'Dynamic Product Catalog',
+    },
+    {
+      id: 3,
+      title: 'Module 3: State Management',
+      topics: [
+        'useState Hook',
+        'State Updates',
+        'Complex State Objects',
+        'Forms Handling',
+        'Controlled Components',
+        'Lifting State Up',
+      ],
+      project: 'Expense Tracker Application',
+    },
+    {
+      id: 4,
+      title: 'Module 4: React Hooks',
+      topics: [
+        'useEffect',
+        'useRef',
+        'useMemo',
+        'useCallback',
+        'useReducer',
+        'Custom Hooks',
+      ],
+      project: 'Weather Dashboard with API Integration',
+    },
+    {
+      id: 5,
+      title: 'Module 5: React Router',
+      topics: [
+        'Routing Fundamentals',
+        'Dynamic Routes',
+        'Nested Routes',
+        'Route Parameters',
+        'Protected Routes',
+        'Navigation Techniques',
+      ],
+      project: 'Multi-Page E-Commerce Website',
+    },
+    {
+      id: 6,
+      title: 'Module 6: API Integration',
+      topics: [
+        'REST APIs',
+        'Fetch API',
+        'Axios',
+        'Async/Await',
+        'Error Handling',
+        'Loading States',
+      ],
+      project: 'Movie Search Application',
+    },
+    {
+      id: 7,
+      title: 'Module 7: Advanced React Concepts',
+      topics: [
+        'Context API',
+        'Higher Order Components',
+        'Render Props',
+        'Code Splitting',
+        'Lazy Loading',
+        'Error Boundaries',
+      ],
+      project: 'Theme Management Application',
+    },
+    {
+      id: 8,
+      title: 'Module 8: Performance Optimization',
+      topics: [
+        'React Memo',
+        'useMemo',
+        'useCallback',
+        'Lazy Loading',
+        'Bundle Optimization',
+        'Performance Profiling',
+      ],
+      project: 'Large Data Dashboard',
+    },
+    {
+      id: 9,
+      title: 'Module 9: State Management with Redux Toolkit',
+      topics: [
+        'Redux Fundamentals',
+        'Redux Toolkit',
+        'Store Configuration',
+        'Async Thunks',
+        'Middleware',
+        'Best Practices',
+      ],
+      project: 'Task Management System',
+    },
+    {
+      id: 10,
+      title: 'Module 10: Authentication & Security',
+      topics: [
+        'JWT Authentication',
+        'Login & Registration',
+        'Protected Routes',
+        'Role-Based Access',
+        'Token Management',
+      ],
+      project: 'Employee Portal',
+    },
+    {
+      id: 11,
+      title: 'Module 11: Testing React Applications',
+      topics: [
+        'Unit Testing',
+        'Integration Testing',
+        'React Testing Library',
+        'Jest Fundamentals',
+        'Mocking APIs',
+      ],
+      project: 'Testing Complete React App',
+    },
+    {
+      id: 12,
+      title: 'Module 12: Deployment & Production',
+      topics: [
+        'Production Build',
+        'Environment Variables',
+        'Deployment Strategies',
+        'CI/CD Basics',
+        'Hosting Applications',
+      ],
+      project: 'Deploy Full React Application',
+    },
+  ];
+
   return (
     <ScrollView
       style={[styles.scrollView, { backgroundColor: theme.background }]}
       contentInset={insets}
       contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
       <ThemedView style={styles.container}>
+        
+        {/* Title Header */}
         <View style={styles.titleContainer}>
           <SymbolView tintColor="#3b82f6" name="book.pages.fill" size={32} />
-          <ThemedText type="subtitle" style={styles.headerTitle}>React Core Syllabus</ThemedText>
+          <ThemedText type="subtitle" style={styles.headerTitle}>Course Curriculum</ThemedText>
           <ThemedText style={styles.centerText} themeColor="textSecondary">
-            Learn the foundational concepts of React step-by-step. Use these cheat sheets to prepare for your conversation with the AI Tutor.
+            Explore our comprehensive 12-Module syllabus designed to take you from a React beginner to a confident professional builder.
           </ThemedText>
         </View>
 
+        {/* 12 Modules list */}
         <View style={styles.sectionsWrapper}>
-          {/* Concept 1 */}
-          <Collapsible title="1. What is React & JSX?">
-            <ThemedView type="backgroundElement" style={styles.codeBlock}>
-              <ThemedText type="code">
-                {`const element = <h1>Hello, World!</h1>;`}
-              </ThemedText>
-            </ThemedView>
-            <ThemedText type="small" style={styles.descText}>
-              • **React** is a JavaScript library for building user interfaces, focusing on components.{"\n"}
-              • **Virtual DOM**: React updates a virtual copy of the DOM, diffs the changes, and performs highly optimized updates to the real DOM.{"\n"}
-              • **JSX (JavaScript XML)**: A syntax extension that lets you write HTML-like markup directly inside JavaScript files. Under the hood, it compiles to standard JS function calls.
-            </ThemedText>
-          </Collapsible>
-
-          {/* Concept 2 */}
-          <Collapsible title="2. Components & Props">
-            <ThemedView type="backgroundElement" style={styles.codeBlock}>
-              <ThemedText type="code">
-                {`function UserCard({ name, age }) {
-  return (
-    <div>
-      <h2>{name}</h2>
-      <p>Age: {age}</p>
-    </div>
-  );
-}`}
-              </ThemedText>
-            </ThemedView>
-            <ThemedText type="small" style={styles.descText}>
-              • **Components**: Reusable, self-contained building blocks that return UI. Can be functional or class-based (modern React uses functional components).{"\n"}
-              • **Props (Properties)**: Custom inputs passed into a component. Props are **read-only** (immutable) and flow one-way down from parent to child.
-            </ThemedText>
-          </Collapsible>
-
-          {/* Concept 3 */}
-          <Collapsible title="3. State Management (useState)">
-            <ThemedView type="backgroundElement" style={styles.codeBlock}>
-              <ThemedText type="code">
-                {`import { useState } from 'react';
-
-function Counter() {
-  const [count, setCount] = useState(0);
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
-}`}
-              </ThemedText>
-            </ThemedView>
-            <ThemedText type="small" style={styles.descText}>
-              • **State**: A component&apos;s private, mutable local memory. Unlike props, changing state triggers a re-render of the component.{"\n"}
-              • **useState**: Returns a pair: the current state value, and a dispatcher function to update the state.
-            </ThemedText>
-          </Collapsible>
-
-          {/* Concept 4 */}
-          <Collapsible title="4. Side Effects (useEffect)">
-            <ThemedView type="backgroundElement" style={styles.codeBlock}>
-              <ThemedText type="code">
-                {`import { useEffect } from 'react';
-
-useEffect(() => {
-  console.log("Component mounted");
-  return () => console.log("Cleanup");
-}, []); // Empty dependency array`}
-              </ThemedText>
-            </ThemedView>
-            <ThemedText type="small" style={styles.descText}>
-              • **Side Effects**: Operations like data fetching, manual DOM manipulation, subscriptions, or setting up timers.{"\n"}
-              • **Dependency Array**: Controls when the effect re-runs. If empty `[]`, it runs once on mount. If containing variables `[prop, state]`, it re-runs when any of those change.
-            </ThemedText>
-          </Collapsible>
-
-          {/* Concept 5 */}
-          <Collapsible title="5. Ref and Memoization">
-            <ThemedView type="backgroundElement" style={styles.codeBlock}>
-              <ThemedText type="code">
-                {`const inputRef = useRef(null);
-const memoizedValue = useMemo(() => computeValue(a), [a]);
-const cachedFn = useCallback(() => doSomething(), []);`}
-              </ThemedText>
-            </ThemedView>
-            <ThemedText type="small" style={styles.descText}>
-              • **useRef**: Keeps a mutable value that doesn&apos;t trigger re-renders, or references direct DOM elements.{"\n"}
-              • **useMemo**: Caches (memoizes) the computed *result* of a heavy function.{"\n"}
-              • **useCallback**: Caches the *function definition* itself to prevent recreation during renders.
-            </ThemedText>
-          </Collapsible>
-
-          {/* Concept 6 */}
-          <Collapsible title="6. Global Context (useContext)">
-            <ThemedView type="backgroundElement" style={styles.codeBlock}>
-              <ThemedText type="code">
-                {`const ThemeContext = createContext('light');
-const theme = useContext(ThemeContext);`}
-              </ThemedText>
-            </ThemedView>
-            <ThemedText type="small" style={styles.descText}>
-              • **Context**: Solves the problem of &quot;prop drilling&quot; by providing a way to share values (like themes, language settings, or user sessions) globally across the entire component tree.
-            </ThemedText>
-          </Collapsible>
+          {modules.map((m) => (
+            <Collapsible key={m.id} title={m.title}>
+              <View style={styles.moduleContent}>
+                <ThemedText type="smallBold" style={{ marginTop: Spacing.one }}>
+                  Topics Covered:
+                </ThemedText>
+                {m.topics.map((t, idx) => (
+                  <ThemedText key={idx} type="small" themeColor="textSecondary" style={styles.topicLine}>
+                    • {t}
+                  </ThemedText>
+                ))}
+                
+                {/* Project Badge */}
+                <ThemedView type="backgroundElement" style={styles.projectBox}>
+                  <SymbolView tintColor="#a855f7" name="folder.fill" size={14} />
+                  <ThemedText type="smallBold" style={{ marginLeft: Spacing.one }}>
+                    Project: <ThemedText type="small">{m.project}</ThemedText>
+                  </ThemedText>
+                </ThemedView>
+              </View>
+            </Collapsible>
+          ))}
         </View>
+
+        {/* Bonus Section */}
+        <View style={styles.sectionSeparator} />
+        <View style={styles.bonusSection}>
+          <ThemedText type="subtitle" style={styles.bonusTitle}>
+            🎁 Bonus Section: Modern Ecosystem
+          </ThemedText>
+          <ThemedView type="backgroundElement" style={styles.bonusContent}>
+            {[
+              'Modern React Ecosystem',
+              'TypeScript with React',
+              'Next.js Fundamentals',
+              'Tailwind CSS',
+              'Material UI',
+              'React Query',
+              'Zustand',
+              'Vite',
+              'AI-Powered React Development',
+            ].map((bonus, idx) => (
+              <View key={idx} style={styles.bonusItem}>
+                <SymbolView tintColor="#eab308" name="star.fill" size={12} />
+                <ThemedText type="small" style={{ marginLeft: Spacing.one }}>
+                  {bonus}
+                </ThemedText>
+              </View>
+            ))}
+          </ThemedView>
+        </View>
+
+        {/* Built Projects Summary */}
+        <View style={styles.bonusSection}>
+          <ThemedText type="subtitle" style={styles.bonusTitle}>
+            💼 Real-World Projects You&apos;ll Build
+          </ThemedText>
+          <View style={styles.projectsGrid}>
+            {[
+              'Todo Application',
+              'Expense Tracker',
+              'Weather Dashboard',
+              'Movie Search App',
+              'E-Commerce Store',
+              'Admin Dashboard',
+              'Chat Application',
+              'Job Portal',
+              'Social Media Clone',
+              'AI-Powered React Assistant',
+            ].map((p, idx) => (
+              <ThemedView key={idx} type="backgroundElement" style={styles.projectCard}>
+                <SymbolView tintColor="#10b981" name="checkmark.seal.fill" size={14} />
+                <ThemedText type="smallBold">{p}</ThemedText>
+              </ThemedView>
+            ))}
+          </View>
+        </View>
+
       </ThemedView>
     </ScrollView>
   );
@@ -170,6 +306,7 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     flexGrow: 1,
     paddingHorizontal: Spacing.four,
+    width: '100%',
   },
   titleContainer: {
     gap: Spacing.two,
@@ -187,16 +324,56 @@ const styles = StyleSheet.create({
     marginTop: Spacing.one,
   },
   sectionsWrapper: {
-    gap: Spacing.four,
-    paddingTop: Spacing.two,
+    gap: Spacing.three,
   },
-  codeBlock: {
+  moduleContent: {
+    paddingVertical: Spacing.one,
+    gap: Spacing.one,
+  },
+  topicLine: {
+    lineHeight: 18,
+    marginLeft: Spacing.two,
+  },
+  projectBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: Spacing.two,
+    borderRadius: Spacing.one,
+    marginTop: Spacing.two,
+  },
+  sectionSeparator: {
+    height: 1,
+    backgroundColor: '#2e3135',
+    marginVertical: Spacing.five,
+  },
+  bonusSection: {
+    gap: Spacing.three,
+    marginBottom: Spacing.five,
+  },
+  bonusTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  bonusContent: {
     padding: Spacing.three,
     borderRadius: Spacing.two,
-    marginVertical: Spacing.two,
+    gap: Spacing.two,
   },
-  descText: {
-    lineHeight: 20,
-    marginTop: Spacing.two,
+  bonusItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  projectsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+  },
+  projectCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.three,
+    borderRadius: Spacing.two,
   },
 });
